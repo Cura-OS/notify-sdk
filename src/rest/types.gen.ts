@@ -81,6 +81,26 @@ export type NotifyWriteInput = {
     reason?: string;
 };
 
+export type OwnNotice = {
+    id: string;
+    templateKey: 'licence.expiring';
+    payload: {
+        licenceId: string;
+        step: 'expiring-30' | 'expiring-14';
+        expiresAt: string;
+    };
+    createdAt: string;
+} | {
+    id: string;
+    templateKey: 'licence.expired';
+    payload: {
+        licenceId: string;
+        step: 'expired';
+        expiresAt: string;
+    };
+    createdAt: string;
+};
+
 export type ProblemResponse = {
     statusCode?: number;
     status?: number;
@@ -127,6 +147,41 @@ export type WriteAck = {
     layer: string;
     actorId: string;
 };
+
+export type MyNoticesData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/notify/me';
+};
+
+export type MyNoticesErrors = {
+    /**
+     * Access is unauthorized.
+     */
+    401: ProblemResponse;
+    /**
+     * Access is forbidden.
+     */
+    403: ProblemResponse;
+    /**
+     * Service unavailable.
+     */
+    503: ProblemResponse;
+};
+
+export type MyNoticesError = MyNoticesErrors[keyof MyNoticesErrors];
+
+export type MyNoticesResponses = {
+    /**
+     * The request has succeeded.
+     */
+    200: {
+        items: Array<OwnNotice>;
+    };
+};
+
+export type MyNoticesResponse = MyNoticesResponses[keyof MyNoticesResponses];
 
 export type TemplatesListData = {
     body?: never;
